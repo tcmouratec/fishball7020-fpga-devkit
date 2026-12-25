@@ -124,6 +124,13 @@ relative level, not calibrated to dBm.
   MicroPhase's E200 watches 61.44 MHz at once and predicts the hops. This
   receiver watches one channel of about 10 MHz, so it catches roughly one burst
   in (number of channels). A short channel list catches more.
+- **The 5.8 GHz channel list is a union.** Bender (2022) and Andonov &
+  Shterev ([ETR 2025](https://doi.org/10.17770/etr2025vol5.8486), table 1)
+  give a 15 MHz raster from 5741.5 to 5816.5 MHz. proto17 has 5756.5, 5776.5
+  and 5796.5, and MicroPhase's decoder tunes to 5736.5 and 5816.5. A burst
+  whose centre is 5 MHz from the tuning point falls outside the capture, so
+  `--band 5.8` tunes to all nine. Once a 5.8 GHz drone has been decoded, the
+  channels it used can be passed with `--freqs` to shorten the sweep.
 - **Sensitivity.** In tests it decodes down to about 0 dB SNR in the 9 MHz the
   burst occupies. It tries hard decisions first and turns to the turbo decoder
   only when they fail; the turbo decoder is worth about 10 dB.

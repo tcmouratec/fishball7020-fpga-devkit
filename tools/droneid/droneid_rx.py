@@ -65,11 +65,15 @@ RX = "cf-ad9361-lpc"
 FULL_SCALE = 2048.0          # 12-bit samples, sign-extended into int16
 
 # DroneID channel centres, MHz. 2.4 GHz: those proto17/dji_droneid observed
-# (a 15 MHz raster). 5.8 GHz: proto17's plus the centres MicroPhase's own
-# decoder tunes to (5736.5 and 5816.5, read out of drone_dji_rid_decode).
+# (a 15 MHz raster). 5.8 GHz: the sources disagree, so all of them. Bender
+# ("DJI drone IDs are not encrypted", 2022) and Andonov & Shterev (ETR 2025,
+# table 1) give the same 15 MHz raster, 5741.5-5816.5; proto17 has 5756.5,
+# 5776.5 and 5796.5; MicroPhase's decoder tunes to 5736.5 and 5816.5. A burst
+# fills 9 MHz of an 11.52 MSPS capture, so a centre 5 MHz off is missed: the
+# two rasters need their own tuning points.
 BANDS = {
     "2.4": [2399.5, 2414.5, 2429.5, 2444.5, 2459.5],
-    "5.8": [5736.5, 5756.5, 5776.5, 5796.5, 5816.5],
+    "5.8": [5736.5, 5741.5, 5756.5, 5771.5, 5776.5, 5786.5, 5796.5, 5801.5, 5816.5],
 }
 
 # Analog FPV video: ranges swept in 10 MHz steps (MHz). 5.8 GHz is every

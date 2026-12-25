@@ -61,8 +61,8 @@ PRESETS = {
     "tampere58": {"format": "ci16", "rate": 200e6, "center": 5800.0},
     "hackrf": {"format": "ci8", "rate": None, "center": None},
 }
-RASTER = [2399.5, 2414.5, 2429.5, 2444.5, 2459.5,
-          5736.5, 5756.5, 5776.5, 5796.5, 5816.5]
+RASTER = [2399.5, 2414.5, 2429.5, 2444.5, 2459.5,          # droneid_rx.BANDS
+          5736.5, 5741.5, 5756.5, 5771.5, 5776.5, 5786.5, 5796.5, 5801.5, 5816.5]
 OUT_RATE = 15.36e6
 HALF_SPAN = 6.0e6            # a channel needs +-4.5 MHz plus room for the filter
 

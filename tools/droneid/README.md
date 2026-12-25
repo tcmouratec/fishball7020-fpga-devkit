@@ -47,7 +47,7 @@ Options that matter:
 | `--uri ip:ADDRESS` | otherwise `tools/board_addr.py` finds the board (`fishball.local`) |
 | `--scan droneid,video,elrs` | what to sweep for (default `droneid`); see [FPV video and ExpressLRS](#fpv-video-and-expresslrs) |
 | `--video-bands 5.8,1.2` | analog video ranges: `5.8`, `5.3`, `1.2`, `3.3`, or `LO-HI` in MHz |
-| `--elrs-bands 2.4,915` | ExpressLRS domains: `2.4`, `915`, `868` |
+| `--elrs-bands 2.4,915` | ExpressLRS domains: `2.4`, `915`, `868`, `433` |
 | `--dragonscope http://127.0.0.1` | ask a licensed DragonScope proxy for O4 serial and position ([below](#dragonscope-o4-positions)) |
 | `--fpv-zmq` | publish analog-video detections on 4226 for DragonSync's FPV ingest ([below](#on-a-wardragon-kit)) |
 | `--cs8` | 8-bit I/Q: half the traffic ([tezuka firmware](#with-f5oeos-tezuka-firmware) only) |
@@ -236,6 +236,8 @@ tools/droneid/droneid_rx.py --scan video --video-bands 5.8,1.2,3.3 --json
 - **ExpressLRS** (`elrs`). The air modes come from the ExpressLRS source:
   - 2.4 GHz: LoRa at 812.5 kHz, SF5–SF8, hopping over 2400.4–2479.4 MHz;
   - 900 MHz: 500 kHz, SF5–SF9, over FCC915 903.5–926.9 or EU868.
+  - 433 MHz (`--elrs-bands 433`): the same 500 kHz modes over AU433/EU433,
+    433.1–434.5 MHz. Alerts say `ExpressLRS 433`.
 
   Each window is dechirped against the reference chirp and an FFT checks
   whether the energy lands in one bin, repeated across a preamble. A carrier

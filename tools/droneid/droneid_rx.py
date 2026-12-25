@@ -85,7 +85,8 @@ VIDEO_RANGES = {"5.8": (5640, 5950), "5.3": (5355, 5630), "1.2": (1075, 1365),
 # ExpressLRS: tuning points whose ~11 MHz windows cover each hopping domain.
 ELRS_TUNES = {"2.4": [2405.0 + 10 * i for i in range(8)],          # 2400.4-2479.4
               "915": [909.3, 920.9],                                # FCC915 903.5-926.9
-              "868": [866.4]}                                       # EU868 863.3-869.6
+              "868": [866.4],                                       # EU868 863.3-869.6
+              "433": [433.8]}                                       # AU433/EU433 433.1-434.5
 
 
 def to_complex(iq: np.ndarray) -> np.ndarray:
@@ -719,8 +720,10 @@ def lora_alert(found, mhz):
         return None
     b = max(found, key=lambda f: (f["preambles"], f["par_db"]))
     band = b["band"]
+    if band != "2.4" and mhz < 600:
+        band = "433"                              # same 500 kHz modes as 900, another domain
     elrs = band == "2.4" or b["hopping"]          # 812.5 kHz LoRa at 2.4 GHz is ELRS's own mode
-    label = (f"ExpressLRS {'2.4G' if band == '2.4' else '900'} SF{b['sf']}" if elrs
+    label = (f"ExpressLRS {'2.4G' if band == '2.4' else band} SF{b['sf']}" if elrs
              else f"LoRa {b['bw_hz'] / 1e3:g}k SF{b['sf']}")
     return dict(b, freq_mhz=mhz, tuned_mhz=mhz, elrs=elrs, label=label,
                 tag=f"elrs-{band}" if elrs else f"lora-{mhz:.0f}")
@@ -761,7 +764,7 @@ def main():
     rf.add_argument("--video-bands", default="5.8",
                     help="analog video ranges: 5.8, 5.3, 1.2, 3.3 or LO-HI in MHz (default 5.8)")
     rf.add_argument("--elrs-bands", default="2.4,915",
-                    help="ExpressLRS bands: 2.4, 915, 868, or LO-HI in MHz (default 2.4,915)")
+                    help="ExpressLRS bands: 2.4, 915, 868, 433, or LO-HI in MHz (default 2.4,915)")
     rf.add_argument("--rate", type=float, default=11.52e6, help="sample rate (default 11.52e6)")
     rf.add_argument("--band", choices=("2.4", "5.8", "all"), default="all")
     rf.add_argument("--freqs", help="comma-separated channel centres in MHz (overrides --band)")
